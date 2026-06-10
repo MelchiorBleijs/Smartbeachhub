@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Beach Hub — Businessplan</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --bg2: #ffffff;
+    --text: #1a1a18;
+    --text2: #5a5a56;
+    --text3: #8a8a85;
+    --border: #e2e0d8;
+    --accent: #1a7a5e;
+    --accent2: #f4a624;
+    --accent3: #e05a2b;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0d4f3c 0%, #1a7a5e 50%, #0a3d6b 100%);
+    color: white;
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  .hero .tagline {
+    font-size: 1.2rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    font-style: italic;
+    position: relative;
+  }
+  .hero .badge-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    font-family: sans-serif;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  nav.toc {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav.toc ul {
+    display: flex;
+    list-style: none;
+    overflow-x: auto;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    gap: 0;
+  }
+  nav.toc ul li a {
+    display: block;
+    padding: 14px 16px;
+    font-family: sans-serif;
+    font-size: 0.82rem;
+    color: var(--text2);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav.toc ul li a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+  h2.section-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h2.section-title .icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .section-intro {
+    color: var(--text2);
+    font-size: 1rem;
+    margin-bottom: 28px;
+    max-width: 680px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .card p, .card li {
+    color: var(--text2);
+    font-size: 0.95rem;
+  }
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .product-visual { flex-direction: column; }
+  }
+  .highlight-card {
+    border-left: 4px solid var(--accent);
+  }
+  .warning-card {
+    border-left: 4px solid var(--accent3);
+    background: #fff9f7;
+  }
+  .warning-card h3 { color: var(--accent3); }
+  .success-card {
+    border-left: 4px solid #2e9e6b;
+    background: #f5fbf8;
+  }
+  .success-card h3 { color: #1a7a5e; }
+  .amber-card {
+    border-left: 4px solid var(--accent2);
+    background: #fffbf0;
+  }
+  .amber-card h3 { color: #c07a10; }
+
+  /* PRODUCT VISUAL */
+  .product-scene {
+    background: linear-gradient(to bottom, #87CEEB 0%, #b0e0f0 40%, #f4d880 40%, #e8c55a 55%, #d4a843 100%);
+    border-radius: var(--radius);
+    padding: 40px 20px 30px;
+    margin: 32px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 60px;
+    min-height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sun {
+    position: absolute;
+    top: 18px;
+    right: 60px;
+    width: 52px;
+    height: 52px;
+    background: #FFD700;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255,215,0,0.8), 0 0 60px rgba(255,215,0,0.3);
+  }
+  .sun-ray {
+    position: absolute;
+    width: 4px;
+    height: 18px;
+    background: #FFD700;
+    border-radius: 2px;
+    left: 24px;
+    top: -22px;
+    transform-origin: 2px 22px;
+  }
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: rgba(100,180,220,0.25);
+    border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+  }
+  .parasol-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  /* Parasol top */
+  .parasol-top {
+    width: 160px;
+    height: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-bottom: 55px solid #e84c1e;
+    position: relative;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+  .parasol-top::after {
+    content: '';
+    position: absolute;
+    top: 55px;
+    left: -80px;
+    width: 160px;
+    height: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-top: 12px solid #c43818;
+  }
+  .parasol-stripe {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 55px;
+    background: rgba(255,255,255,0.3);
+  }
+  /* Parasol pole */
+  .parasol-pole {
+    width: 8px;
+    height: 160px;
+    background: linear-gradient(to right, #c8c0b0, #e8e0d0, #b8b0a0);
+    border-radius: 4px;
+    position: relative;
+    z-index: 2;
+  }
+  /* THE HUB */
+  .hub-device {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68px;
+    background: #1a1a2e;
+    border-radius: 10px;
+    padding: 6px 8px 8px;
+    border: 1.5px solid #3a3a5e;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    z-index: 10;
+  }
+  .hub-solar {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 5px;
+  }
+  .hub-solar-cell {
+    flex: 1;
+    height: 10px;
+    background: linear-gradient(135deg, #1a4f8c, #2e7ad4);
+    border-radius: 2px;
+    border: 0.5px solid rgba(255,255,255,0.2);
+  }
+  .hub-screen {
+    background: #0a1628;
+    border-radius: 5px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    border: 0.5px solid #2a3a5e;
+    position: relative;
+    overflow: hidden;
+  }
+  .hub-screen-glow {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(30,180,100,0.3), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+  .hub-screen-text {
+    font-family: monospace;
+    font-size: 9px;
+    color: #4ade80;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    line-height: 1.3;
+  }
+  .hub-ports {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  .hub-port-usb {
+    width: 12px;
+    height: 7px;
+    background: #2a2a4a;
+    border-radius: 2px;
+    border: 0.5px solid #4a4a7a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hub-port-usb::after {
+    content: '';
+    width: 8px;
+    height: 3px;
+    background: #1a1a3a;
+    border-radius: 1px;
+    border: 0.5px solid #5a5a8a;
+  }
+  .hub-button {
+    width: 100%;
+    height: 8px;
+    background: #e84c1e;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(232,76,30,0.5);
+  }
+  .hub-label {
+    background: #1a7a5e;
+    color: white;
+    font-family: sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  /* Clamp indicator */
+  .hub-clamp {
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 30px;
+    background: #2a2a4a;
+    border-radius: 3px 0 0 3px;
+    border: 1px solid #4a4a7a;
+    border-right: none;
+  }
+  .hub-clamp-right {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 30px;
+    background: #2a2a4a;
+    border-radius: 0 3px 3px 0;
+    border: 1px solid #4a4a7a;
+    border-left: none;
+  }
+  /* Signal waves */
+  .wifi-waves {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .wifi-arc {
+    border: 1.5px solid rgba(74,222,128,0.6);
+    border-radius: 50%;
+    position: absolute;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  /* NFC tag on table */
+  .nfc-tag {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 18px;
+    background: #2a2a4a;
+    border-radius: 4px;
+    border: 1px solid #4ade80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    font-size: 6px;
+    color: #4ade80;
+  }
+  .table-top {
+    width: 100px;
+    height: 8px;
+    background: linear-gradient(to right, #8B6B3D, #A0825A, #7A5C35);
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.2);
+    margin-bottom: -2px;
+  }
+  .table-leg {
+    width: 60px;
+    height: 50px;
+    background: linear-gradient(to right, #7A5C35, #8B6B3D, #6B4F2A);
+    margin: 0 auto;
+    border-radius: 0 0 6px 6px;
+    border-left: 1px solid rgba(0,0,0,0.15);
+    border-right: 1px solid rgba(0,0,0,0.15);
+  }
+  /* Annotations */
+  .annotation {
+    position: absolute;
+    background: rgba(255,255,255,0.95);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-family: sans-serif;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    pointer-events: none;
+  }
+  .annotation-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* PRICING TABLE */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: sans-serif;
+    font-size: 0.9rem;
+  }
+  .price-table th {
+    background: #f0ede4;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text2);
+    border-bottom: 2px solid var(--border);
+  }
+  .price-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-table tr:hover td { background: #fafaf6; }
+  .price-total { background: #f0fdf6 !important; }
+  .price-total td { font-weight: 700; color: var(--accent) !important; }
+
+  /* FEATURE PILLS */
+  .feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .feature-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .feature-pill .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-green { background: #2e9e6b; }
+  .dot-amber { background: #f4a624; }
+  .dot-red { background: #e05a2b; }
+  .dot-blue { background: #2e6eb8; }
+
+  /* ROADMAP */
+  .roadmap {
+    position: relative;
+    padding-left: 30px;
+  }
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+  }
+  .roadmap-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--accent);
+    background: var(--accent);
+  }
+  .roadmap-item.phase2::before { background: var(--accent2); box-shadow: 0 0 0 2px var(--accent2); }
+  .roadmap-item.phase3::before { background: var(--accent3); box-shadow: 0 0 0 2px var(--accent3); }
+  .roadmap-item h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: sans-serif;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .roadmap-item .phase-label {
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75rem;
+    background: #e6f5ef;
+    color: var(--accent);
+    border-radius: 10px;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+  }
+  .roadmap-item.phase2 .phase-label { background: #fff8e6; color: #c07a10; }
+  .roadmap-item.phase3 .phase-label { background: #fff2ed; color: var(--accent3); }
+  .roadmap-item p { font-size: 0.9rem; color: var(--text2); }
+
+  .big-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: sans-serif;
+  }
+  .big-number-label {
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .competitor-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: sans-serif;
+    font-size: 0.9rem;
+  }
+  .competitor-row:last-child { border-bottom: none; }
+  .comp-name { font-weight: 600; min-width: 160px; color: var(--text); }
+  .comp-badge {
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .badge-partial { background: #fff8e6; color: #c07a10; border: 1px solid #f4cc78; }
+  .badge-no { background: #fef2f2; color: #9b2c2c; border: 1px solid #f4a4a4; }
+  .badge-yes { background: #e6f5ef; color: #1a7a5e; border: 1px solid #7fd4b0; }
+  .badge-unique { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-family: sans-serif;
+    font-size: 0.85rem;
+    color: var(--text3);
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="sun">
+    <div class="sun-ray" style="transform:rotate(0deg)"></div>
+    <div class="sun-ray" style="transform:rotate(45deg)"></div>
+    <div class="sun-ray" style="transform:rotate(90deg)"></div>
+    <div class="sun-ray" style="transform:rotate(135deg)"></div>
+    <div class="sun-ray" style="transform:rotate(180deg)"></div>
+    <div class="sun-ray" style="transform:rotate(225deg)"></div>
+    <div class="sun-ray" style="transform:rotate(270deg)"></div>
+    <div class="sun-ray" style="transform:rotate(315deg)"></div>
+  </div>
+  <h1>☀️ Smart Beach Hub</h1>
+  <p class="tagline">De slimme clip-on module die elke parasol ombouwt tot een volwaardige hospitality hotspot</p>
+  <div class="badge-row">
+    <span class="badge">⚡ Zonne-energie</span>
+    <span class="badge">📱 USB-A + USB-C opladen</span>
+    <span class="badge">🔔 Serviceknop</span>
+    <span class="badge">📲 NFC bestel & betaal</span>
+    <span class="badge">🔒 Anti-diefstal</span>
+    <span class="badge">☁️ IoT verbinding</span>
+  </div>
+</div>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#product">Product</a></li>
+    <li><a href="#markt">Markt</a></li>
+    <li><a href="#concurrentie">Concurrentie</a></li>
+    <li><a href="#techniek">Techniek</a></li>
+    <li><a href="#china">Productie</a></li>
+    <li><a href="#kosten">Kosten</a></li>
+    <li><a href="#risico">Risico's</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+<!-- CONCEPT -->
+<section id="concept">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-lightbulb"></i></span>
+    Het concept
+  </h2>
+  <p class="section-intro">Geen nieuwe parasol nodig. Eén module, bevestigd aan de bestaande paal. Elke strandbar, taverna of beach club wordt in minuten uitgerust met technologie die omzet verhoogt en gästen blij maakt.</p>
+
+  <div class="card highlight-card">
+    <h3>De kerngedachte: retrofit, niet vervangen</h3>
+    <p>Net als een Google Nest Hub is de Smart Beach Hub een slimme module die je <strong>toevoegt</strong> aan bestaande infrastructuur. Een Griekse strandtent met rieten parasols hoeft geen €80-150 per stuk uit te geven aan nieuwe parasols — ze bevestigen simpelweg de hub aan de paal (30 mm klem inbegrepen) en zijn klaar. Lagere drempel = hogere adoptie.</p>
+  </div>
+
+  <div class="product-scene">
+    <div style="position:relative">
+      <!-- Annotations boven de scene -->
+      <div style="position:absolute; top: -28px; left:-20px; display:flex; gap: 8px; z-index: 20;">
+        <span style="background:rgba(255,255,255,0.95); border:1px solid #e2e0d8; border-radius:6px; padding:3px 8px; font-family:sans-serif; font-size:10px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.1)">⚡ Zonnecellen laden hub</span>
+        <span style="background:rgba(255,255,255,0.95); border:1px solid #e2e0d8; border-radius:6px; padding:3px 8px; font-family:sans-serif; font-size:10px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.1)">📡 IoT verbinding</span>
+      </div>
+
+      <div class="parasol-group">
+        <!-- Parasol top -->
+        <div class="parasol-top">
+          <div class="parasol-stripe" style="left:25%"></div>
+          <div class="parasol-stripe" style="left:50%"></div>
+          <div class="parasol-stripe" style="left:75%"></div>
+          <!-- Solar cells on top of parasol (integrated strips) -->
+          <div style="position:absolute; top: 6px; left:36%; width:28%; height: 6px; background: linear-gradient(135deg, #1a4f8c, #2e7ad4); border-radius: 3px; opacity:0.9;"></div>
+        </div>
+        <!-- Pole with hub device -->
+        <div class="parasol-pole">
+          <!-- THE HUB attached to pole -->
+          <div class="hub-device">
+            <div class="hub-clamp"></div>
+            <div class="hub-clamp-right"></div>
+            <div class="hub-label">BEACH HUB</div>
+            <div class="hub-solar">
+              <div class="hub-solar-cell"></div>
+              <div class="hub-solar-cell"></div>
+              <div class="hub-solar-cell"></div>
+            </div>
+            <div class="hub-screen">
+              <div class="hub-screen-glow"></div>
+              <div class="hub-screen-text">📶 Online<br>🔋 87%</div>
+            </div>
+            <div class="hub-ports">
+              <div class="hub-port-usb"></div>
+              <div class="hub-port-usb"></div>
+            </div>
+            <button class="hub-button" title="Service knop"></button>
+            <!-- WiFi/IoT waves -->
+            <div class="wifi-waves">
+              <div class="wifi-arc" style="width:16px;height:16px;left:-8px;top:-8px;"></div>
+              <div class="wifi-arc" style="width:28px;height:28px;left:-14px;top:-14px;opacity:0.6;"></div>
+              <div class="wifi-arc" style="width:40px;height:40px;left:-20px;top:-20px;opacity:0.35;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table with NFC tag -->
+    <div style="position:relative">
+      <div class="table-top">
+        <div class="nfc-tag">NFC</div>
+      </div>
+      <div class="table-leg"></div>
+      <div style="position:absolute; bottom: -22px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,0.95); border:1px solid #e2e0d8; border-radius:6px; padding:3px 8px; font-family:sans-serif; font-size:10px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.1)">📲 NFC: bestel &amp; betaal</div>
+    </div>
+
+    <div class="wave"></div>
+  </div>
+
+  <div class="grid3" style="margin-top:8px">
+    <div style="text-align:center; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;">
+      <div class="big-number">€0</div>
+      <div class="big-number-label">extra parasol nodig</div>
+    </div>
+    <div style="text-align:center; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;">
+      <div class="big-number">~10 min</div>
+      <div class="big-number-label">installatie per hub</div>
+    </div>
+    <div style="text-align:center; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;">
+      <div class="big-number">4 functies</div>
+      <div class="big-number-label">in één apparaat</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT FUNCTIES -->
+<section id="product">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-microchip"></i></span>
+    Product — functies & specificaties
+  </h2>
+  <p class="section-intro">Alles wat de hub moet kunnen, verdeeld naar kern- en uitbreidingsfuncties.</p>
+
+  <div class="card success-card">
+    <h3>✅ Kernfuncties (Versie 1.0)</h3>
+    <div class="feature-grid">
+      <div class="feature-pill"><span class="dot dot-green"></span>Zonnepaneel bovenop module (5–10W)</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>Interne powerbank (10.000–15.000 mAh)</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>USB-A poort (5V/2.4A) telefoon opladen</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>USB-C poort (PD 18W)</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>Serviceknop → melding op tablet achter bar</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>NFC tag: QR/NFC menu + bestel + betaal</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>IP65 weerbestendig (zon, regen, spatwater)</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>Universele klem 25–50mm paalprofiel</div>
+      <div class="feature-pill"><span class="dot dot-green"></span>IoT verbinding (LoRaWAN/WiFi dual-mode)</div>
+      <div class="feature-pill"><span class="dot dot-amber"></span>Geïntegreerde alarmsirene (anti-diefstal)</div>
+    </div>
+  </div>
+
+  <div class="card amber-card">
+    <h3>💡 Uitbreidingsfuncties (V2.0 of optioneel)</h3>
+    <div class="feature-grid">
+      <div class="feature-pill"><span class="dot dot-amber"></span>E-ink display (parasol nr. / QR code)</div>
+      <div class="feature-pill"><span class="dot dot-amber"></span>Temperatuur/UV sensor</div>
+      <div class="feature-pill"><span class="dot dot-amber"></span>BLE beacon (app-koppeling gasten)</div>
+      <div class="feature-pill"><span class="dot dot-amber"></span>LED statuslichtje (bezet/vrij)</div>
+      <div class="feature-pill"><span class="dot dot-amber"></span>Wireless charging pad (Qi) aan tafelpaal</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔒 Anti-diefstal systeem — hoe het werkt</h3>
+    <p>De hub wordt met een stalen veiligheidsklem op de paal vergrendeld (vergelijkbaar met een fietsslot-mechaniek). Bij verwijdering zonder codes:</p>
+    <ul style="margin-top: 10px;">
+      <li>Ingebouwde piëzo-sirene (100+ dB) activeert</li>
+      <li>IoT pushmelding naar bar/beheersapp</li>
+      <li>GPS-module optioneel (V2) voor tracking</li>
+    </ul>
+    <p style="margin-top: 12px; color: var(--text3); font-size: 0.88rem;"><strong>'s Nachts:</strong> Aanbeveling is hubs te laten zitten — het alarm werkt ook 's nachts op de interne accu (standby 7+ dagen). Dagelijks verwijderen van 50+ hubs is onpraktisch. Een nachtbewaker of slimme camera-koppeling is goedkoper dan de arbeidskosten van ophalen.</p>
+  </div>
+
+  <div class="card">
+    <h3>📡 Verbinding — WiFi vs IoT (LoRaWAN)</h3>
+    <div class="grid2" style="margin-top: 10px;">
+      <div>
+        <p style="font-weight:700; margin-bottom: 6px; font-family: sans-serif;">WiFi (2.4 GHz)</p>
+        <ul>
+          <li>Hoge bandbreedte, betaalverwerking</li>
+          <li>Vereist stabiel netwerk op het strand</li>
+          <li>Kan als hotspot dienen voor gasten</li>
+          <li>Hogere stroomverbruik</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700; margin-bottom: 6px; font-family: sans-serif;">LoRaWAN / IoT</p>
+        <ul>
+          <li>Extreem laag verbruik (~mA)</li>
+          <li>Bereik tot 2–5 km</li>
+          <li>Ideaal voor serviceknop-signalen</li>
+          <li>Niet geschikt voor grote data</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top: 12px; color: var(--text3); font-size: 0.88rem;"><strong>Aanbeveling:</strong> Dual-mode chip (WiFi voor NFC/betalen, LoRa voor serviceknop/monitoring). Kost iets meer maar maakt de hub onafhankelijk van WiFi-bereik op het strand.</p>
+  </div>
+</section>
+
+<!-- MARKTANALYSE -->
+<section id="markt">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-globe"></i></span>
+    Markt & kans
+  </h2>
+  <p class="section-intro">Is er een gat in de markt? Ja — maar met een nuance.</p>
+
+  <div class="card warning-card">
+    <h3>⚠️ Wat bestaat er al?</h3>
+    <p>Anker onthulde op CES 2025 een solar beach umbrella (Solix) met 80–100W perovskite zonnecellen en USB-C/XT-60 output. Maar: <strong>dat is een complete nieuwe parasol</strong> voor de consumentenmarkt, geen retrofit B2B module voor de horeca. Er zijn ook "Solar Carousels" (GoSun Bolt) — vaste oplaadbomen voor in parken — maar ook geen parasol-klem systeem.</p>
+    <p style="margin-top: 8px;">Een <strong>clip-on smart hospitality module</strong> die opladen + bestelservice + NFC betaling + anti-diefstal combineert: <strong>die bestaat nog niet als producerend product.</strong></p>
+  </div>
+
+  <div class="grid2" style="margin-top: 16px;">
+    <div class="card success-card">
+      <h3>🎯 Doelgroep 1 — Beach clubs</h3>
+      <ul>
+        <li>Ibiza, Mykonos, Côte d'Azur, Hvar</li>
+        <li>Bereid te betalen voor premium tech</li>
+        <li>50–200 parasols per locatie</li>
+        <li>Verhogen omzet via eenvoudig bestellen</li>
+        <li>Willen gasten imponeren</li>
+      </ul>
+    </div>
+    <div class="card success-card">
+      <h3>🎯 Doelgroep 2 — Griekse taverna's</h3>
+      <ul>
+        <li>Thesprotia, Epirus, eilanden</li>
+        <li>Kleine marges, prijsgevoelig</li>
+        <li>5–30 parasols per locatie</li>
+        <li>Serviceknop vermindert personeel stress</li>
+        <li>Rieten parasols die blijven staan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 16px;">
+    <h3>📊 Marktomvang (grove schatting)</h3>
+    <div class="grid3" style="margin-top: 12px;">
+      <div style="text-align:center; padding: 12px;">
+        <div class="big-number">~85.000</div>
+        <div class="big-number-label">strandtenten Middellandse Zee</div>
+      </div>
+      <div style="text-align:center; padding: 12px;">
+        <div class="big-number">20–150</div>
+        <div class="big-number-label">parasols per locatie gem.</div>
+      </div>
+      <div style="text-align:center; padding: 12px;">
+        <div class="big-number">€180–250</div>
+        <div class="big-number-label">gerichte verkoopprijs p/hub</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCURRENTIE -->
+<section id="concurrentie">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-chess"></i></span>
+    Concurrentieanalyse
+  </h2>
+  <p class="section-intro">Wie zit er al in dit speelveld — en wat ontbreekt er?</p>
+
+  <div class="card">
+    <div class="competitor-row">
+      <span class="comp-name">Anker Solix Solar Umbrella</span>
+      <span class="comp-badge badge-partial">Consument</span>
+      <span style="font-size:0.85rem; color: var(--text2); font-family:sans-serif;">Complete parasol, geen retrofit, geen horeca integratie</span>
+    </div>
+    <div class="competitor-row">
+      <span class="comp-name">GoSun Solar Carousel</span>
+      <span class="comp-badge badge-partial">Deels relevant</span>
+      <span style="font-size:0.85rem; color: var(--text2); font-family:sans-serif;">Vaste buitenunit met opladen, maar geen parasol-klem, geen bestelservice</span>
+    </div>
+    <div class="competitor-row">
+      <span class="comp-name">QR-menu apps (Servy, CloudWaitress)</span>
+      <span class="comp-badge badge-partial">Softwarelaag</span>
+      <span style="font-size:0.85rem; color: var(--text2); font-family:sans-serif;">Bestellen via QR: ja — maar geen hardware, geen opladen, geen NFC-hub</span>
+    </div>
+    <div class="competitor-row">
+      <span class="comp-name">Custom IoT hospitality hardware</span>
+      <span class="comp-badge badge-no">Maatwerk</span>
+      <span style="font-size:0.85rem; color: var(--text2); font-family:sans-serif;">Duur, lange levertijd, vereist technisch personeel, geen off-the-shelf</span>
+    </div>
+    <div class="competitor-row">
+      <span class="comp-name">Smart Beach Hub (jouw concept)</span>
+      <span class="comp-badge badge-unique">Uniek</span>
+      <span style="font-size:0.85rem; color: var(--text2); font-family:sans-serif;">Retrofit + opladen + NFC + serviceknop + anti-diefstal = nog niet gecombineerd op markt</span>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNIEK -->
+<section id="techniek">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-cogs"></i></span>
+    Technische haalbaarheid
+  </h2>
+  <p class="section-intro">Is dit alles realiseerbaar? Ja — maar enkele uitdagingen verdienen aandacht.</p>
+
+  <div class="grid2">
+    <div class="card success-card">
+      <h3>✅ Bewezen technologie</h3>
+      <ul>
+        <li>Kleine zonnepanelen op apparaten (rugzakken, powerbanks) — al massaproductie in China</li>
+        <li>NFC stickers + embedded chips — €0,10–0,50 per stuk</li>
+        <li>LoRaWAN modules (Semtech SX1262) — bewezen industrieel IoT</li>
+        <li>Li-ion powerbank internals — miljoenen eenheden per jaar</li>
+        <li>IP65 behuizingen — standaard in buitenelektronica</li>
+      </ul>
+    </div>
+    <div class="card warning-card">
+      <h3>⚠️ Uitdagingen</h3>
+      <ul>
+        <li>Hittebeheer: in Griekenland 40°C+ in de zon — Li-ion degradeert boven 45°C</li>
+        <li>Zout zeezout corrosie: IP65 is minimum, liever IP67</li>
+        <li>Solar output op kleine footprint: 5–10W reallistisch, niet meer</li>
+        <li>POS-koppeling is de meest complexe stap (zie apart)</li>
+        <li>CE-certificering vereist voor EU markt</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 16px;">
+    <h3>🖥️ Tablet-dashboard achter de bar</h3>
+    <p>Dit moet een <strong>standalone app</strong> worden (iOS/Android tablet) die losstaat van het bestaande kassasysteem. De hubs sturen events (serviceknop, betaling) via de cloud naar de tablet-app. Integratie met populaire Griekse/EU POS-systemen (Lightspeed, Square, SumUp, Epson) kan via een <strong>webhook of API-laag</strong> — maar voor V1 is een losse tablet-app voldoende en het eenvoudigst.</p>
+    <p style="margin-top: 8px; color: var(--text3); font-size: 0.88rem;">⚡ Geen losse draden: alles communiceert draadloos. De hub zelf heeft intern WiFi + LoRa. Voeding: volledig via zonnepaneel + powerbank. 's Nachts in standby: verbruik ~2–5 mA.</p>
+  </div>
+</section>
+
+<!-- PRODUCTIE IN CHINA -->
+<section id="china">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-industry"></i></span>
+    Productie — China strategie
+  </h2>
+  <p class="section-intro">Hoe ga je van idee naar prototype naar serieproductie?</p>
+
+  <div class="roadmap" style="margin-top: 24px;">
+    <div class="roadmap-item">
+      <span class="phase-label">Stap 1 — Nu</span>
+      <h4>Functielijst & technisch bestek</h4>
+      <p>Maak een gedetailleerd document: alle specs, afmetingen, vereiste componenten, stroomverbruik, certificeringen. Dit is je briefing voor Chinese fabrikanten.</p>
+    </div>
+    <div class="roadmap-item">
+      <span class="phase-label">Stap 2 — Maand 1-2</span>
+      <h4>ODM-fabrikant vinden via Alibaba / Made-in-China</h4>
+      <p>Zoek op Shenzhen naar <em>ODM outdoor IoT device</em> of <em>solar powerbank OEM outdoor</em>. Verifieer via Trade Assurance en vraag 3–5 fabrikanten om een NDA te tekenen + offerte. MOQ voor sample: 1–5 stuks, kosten €80–300 per prototype.</p>
+    </div>
+    <div class="roadmap-item phase2">
+      <span class="phase-label">Stap 3 — Maand 3-4</span>
+      <h4>Prototype (1–5 stuks)</h4>
+      <p>Ontvang prototype, test op het strand in Perdika of op Oasis. Test hitte, zon, zeezout, serviceknop-latency. Geef gedetailleerde feedback voor revisies. Budget: €500–2.000.</p>
+    </div>
+    <div class="roadmap-item phase2">
+      <span class="phase-label">Stap 4 — Maand 5-6</span>
+      <h4>Kleine serie: 50–100 stuks</h4>
+      <p>Eerste commerciële batch voor pilotklanten. MOQ bij de meeste ODM-fabrikanten: 50–100 stuks voor aangepast product. Kostprijs dan ca. €45–65/stuk. CE-certificering aanvragen (€2.000–8.000 eenmalig).</p>
+    </div>
+    <div class="roadmap-item phase3">
+      <span class="phase-label">Stap 5 — Jaar 2</span>
+      <h4>Schaalproductie: 500–2.000 stuks</h4>
+      <p>Bij bewezen product & verkoopsucces: serieproductie. Kostprijs daalt naar €25–35/stuk. Verkoopprijs €180–250 geeft marge voor distributie, support en winst.</p>
+    </div>
+  </div>
+
+  <div class="card amber-card" style="margin-top: 16px;">
+    <h3>⚡ Tip: gebruik een sourcingagent</h3>
+    <p>Voor een eerste-keer import uit China is een sourcingagent in Shenzhen (€500–1.500 per project) de moeite waard. Ze helpen met fabrikantselect, kwaliteitscontrole en douane. Alternatieven: Fiverr-freelancers met China-sourcing ervaring, of platforms als Sourcify of Faire.</p>
+  </div>
+</section>
+
+<!-- KOSTEN & PRIJS -->
+<section id="kosten">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-calculator"></i></span>
+    Kostprijs & verkoopprijs
+  </h2>
+  <p class="section-intro">Een realistische kijk op marges — bij verschillende productievolumes.</p>
+
+  <div class="card" style="overflow-x: auto;">
+    <h3 style="margin-bottom: 16px;">Kostenopbouw per hub (schatting)</h3>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Prototype (1–5 st)</th>
+          <th>Klein volume (100 st)</th>
+          <th>Schaal (500+ st)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Behuizing + klem (IP65)</td><td>€25–45</td><td>€12–18</td><td>€7–10</td></tr>
+        <tr><td>Zonnepaneel (5–8W, flexibel)</td><td>€18–30</td><td>€8–14</td><td>€5–8</td></tr>
+        <tr><td>Li-ion powerbank (12.000 mAh)</td><td>€15–25</td><td>€8–12</td><td>€5–7</td></tr>
+        <tr><td>WiFi + LoRa PCB module</td><td>€20–35</td><td>€8–12</td><td>€5–8</td></tr>
+        <tr><td>NFC chip + antenne</td><td>€3–6</td><td>€1–2</td><td>€0,50–1</td></tr>
+        <tr><td>USB-A + USB-C poorten</td><td>€4–8</td><td>€2–3</td><td>€1–2</td></tr>
+        <tr><td>Alarm + sensoren</td><td>€8–15</td><td>€3–5</td><td>€2–3</td></tr>
+        <tr><td>Montage + kwaliteitscontrole</td><td>€15–25</td><td>€5–8</td><td>€3–5</td></tr>
+        <tr><td>Shipping + invoer (EU)</td><td>€20–40</td><td>€6–10</td><td>€3–5</td></tr>
+        <tr class="price-total"><td><strong>Totaal kostprijs</strong></td><td><strong>€128–229</strong></td><td><strong>€53–84</strong></td><td><strong>€31–49</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top: 16px; overflow-x: auto;">
+    <h3 style="margin-bottom: 16px;">Verkoopprijs & marges</h3>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Kostprijs</th>
+          <th>Verkoopprijs</th>
+          <th>Bruto marge</th>
+          <th>Na support/garantie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Pilot (100 st) — direct aan bar</td><td>€68</td><td>€180</td><td>62%</td><td>~45%</td></tr>
+        <tr><td>Groei (500 st) — via reseller</td><td>€40</td><td>€220</td><td>82%</td><td>~55–60%</td></tr>
+        <tr><td>Schaal (2.000+ st) — distributeur</td><td>€31</td><td>€249</td><td>88%</td><td>~65%</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text3); font-family: sans-serif;">* Excl. CE-certificering (€3.000–8.000 éénmalig), app-ontwikkeling (€8.000–25.000 éénmalig), en eventuele SaaS-fee voor bestel/betaalsysteem.</p>
+  </div>
+
+  <div class="card highlight-card" style="margin-top: 16px;">
+    <h3>💰 Aanvullend verdienmodel: SaaS</h3>
+    <p>Naast de hardware kun je een maandelijks abonnement vragen voor de beheersapp + bestel/betaalplatform. €15–35/maand per locatie (niet per hub). Bij 100 locaties = €1.500–3.500 MRR. Dit maakt het businessmodel veel sterker dan pure hardware-verkoop.</p>
+  </div>
+</section>
+
+<!-- RISICO'S -->
+<section id="risico">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-shield-halved"></i></span>
+    Risico's & hoe je ze mitigeert
+  </h2>
+  <p class="section-intro">Eerlijk overzicht van wat mis kan gaan — en hoe je dat aanpakt.</p>
+
+  <div class="grid2">
+    <div class="card warning-card">
+      <h3>🌡️ Hitte & degradatie</h3>
+      <p>Li-ion accu's bij 40°C+ in directe zon verliezen capaciteit snel. <br><br><strong>Oplossing:</strong> Thermisch management in behuizing (ventilatieslots of hittedissiperend materiaal), accu-temperatuursensor die opladen stopt boven 45°C.</p>
+    </div>
+    <div class="card warning-card">
+      <h3>🔐 POS-integratie</h3>
+      <p>Elk strandtentje heeft een ander kassasysteem — of geen. <br><br><strong>Oplossing:</strong> V1 werkt met een standalone tablet-app. POS-integraties bouwen als uitbreiding voor grotere klanten.</p>
+    </div>
+    <div class="card warning-card">
+      <h3>⚡ Solar output realistisch?</h3>
+      <p>5–8W paneel in de zon levert ~3–5Wh per uur = 25–40Wh op een zomerdag. Voldoende voor idle IoT + 2–4 telefoonladingen. Meer vraag = accu raakt leeg na middag. <br><br><strong>Oplossing:</strong> Grotere batterij of USB-C voedingsingang voor nachtopladen.</p>
+    </div>
+    <div class="card warning-card">
+      <h3>🔨 Hufterproof</h3>
+      <p>Dronken strandgästen, zand, klappen. <br><br><strong>Oplossing:</strong> Robuuste ABS+TPU behuizing, verzonken schermen (geen touchscreen V1), alle inputs geseald. Geen fragiele onderdelen aan de buitenkant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <h2 class="section-title">
+    <span class="icon"><i class="fa fa-road"></i></span>
+    Roadmap & volgende stappen
+  </h2>
+  <p class="section-intro">Van vandaag tot serieproductie in 18 maanden.</p>
+
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <span class="phase-label">Fase 1 — Maand 1–2</span>
+      <h4>Validatie & briefing</h4>
+      <p>Ga in gesprek met 5–10 strandtentjes (inclusief Oasis, Perdika). Valideer betalingsbereidheid en must-have functies. Stel technisch bestek op. Maak account op Alibaba en contacteer 3 ODM-fabrikanten in Shenzhen.</p>
+    </div>
+    <div class="roadmap-item phase2">
+      <span class="phase-label">Fase 2 — Maand 3–5</span>
+      <h4>Prototype & pilottest</h4>
+      <p>Ontvang 3–5 prototypes. Test heel seizoen 2026 op Oasis / pilotlocatie. Itereer op feedback. Ontwikkel V1 tablet-app (React Native of Flutter, €8.000–15.000 freelancer).</p>
+    </div>
+    <div class="roadmap-item phase2">
+      <span class="phase-label">Fase 3 — Maand 6–9</span>
+      <h4>Kleine serie + CE-certificering</h4>
+      <p>Bestel 100 stuks. Vraag CE-certificering aan (verplicht voor EU verkoop). Begin verkoop aan early adopters voor €180–220/stuk. Stel SaaS-abonnement in.</p>
+    </div>
+    <div class="roadmap-item phase3">
+      <span class="phase-label">Fase 4 — Jaar 2</span>
+      <h4>Schalen & partnerschappen</h4>
+      <p>500–2.000 stuks. Partnerships met horecagroothandels, beach club leveranciers, sunbed-verhuurders. Uitbreiden naar Kroatië, Italië, Spanje. V2 met GPS + POS-integraties.</p>
+    </div>
+  </div>
+
+  <div class="card highlight-card" style="margin-top: 24px;">
+    <h3>🚀 Aanbevolen eerste stap</h3>
+    <p>Maak een 1-pagina specificatiesheet (we kunnen dit samen doen) en contacteer 3 ODM-fabrikanten op Alibaba met de vraag voor een <em>sample order</em>. Stel een budget in van €500–2.000 voor het eerste prototype inclusief verzending. Dat is je kleinste investering met het grootste leervermogen.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Smart Beach Hub — Businessplan concept<br>
+  Opgesteld met Claude · Versie 1.0 · 2026
+</footer>
+
+</body>
+</html>
